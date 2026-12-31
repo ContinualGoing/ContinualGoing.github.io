@@ -331,6 +331,47 @@ html[lang="zh-CN"] .bio { line-height: 1.9; }
   .section-heading { break-after: avoid; }
 }
 
+/* Use installed fonts, with Chinese fallbacks for systems without STKaiti. */
+:root {
+  --kai: "STKaiti", "华文楷体", "Kaiti SC", "KaiTi", "楷体", "BiauKai", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --sans: "Lato", "Helvetica Neue", Arial, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+.cn-name, #openings p, .bio .zh, html[lang="zh-CN"] .position { font-family: var(--kai); }
+html[lang="zh-CN"] main { font-family: "Lato", "Helvetica Neue", Arial, var(--kai); }
+
+/* Match the reference page's type scale while keeping the existing site layout. */
+:root { --body-size: 1.03125rem; }
+body { font-weight: 400; line-height: 1.55; }
+.brand { font-size: 1.18rem; font-weight: 600; letter-spacing: .01em; }
+.nav a { font-weight: 400; }
+.nav a[aria-current] { font-weight: 600; }
+h1, html[lang="zh-CN"] h1 {
+  font-size: clamp(1.75rem, 3vw, 2rem); font-weight: 600; line-height: 1.25;
+  letter-spacing: normal; column-gap: .44em;
+}
+.cn-name, html[lang="zh-CN"] .latin-name {
+  font-size: 1em; font-weight: 600; line-height: 1.25; letter-spacing: normal;
+}
+.position { font-size: inherit; }
+.affiliations, .topics li, .bio, #openings p, #timeline, dd { line-height: 1.55; }
+h2 { font-size: 1.55rem; line-height: 1.25; font-weight: 500; }
+.topics h2, #openings h2 { font-size: 1.08rem; font-weight: 700; }
+#openings .ico { width: 1.15em; height: 1.15em; }
+#openings p, html[lang="zh-CN"] .bio, html[lang="zh-CN"] #timeline .zh,
+html[lang="zh-CN"] .topics li, html[lang="zh-CN"] .position { font-size: 1.125rem; font-weight: 400; }
+html[lang="zh-CN"] .bio { line-height: 1.65; }
+html[lang="zh-CN"] .position { font-weight: 600; }
+#openings a { font-weight: 400; }
+#timeline li::after, #timeline li:not(:last-child)::before { top: .775em; }
+@media (max-width: 680px) {
+  :root { --body-size: 1rem; }
+  .brand { font-size: 1.18rem; }
+  #openings p { font-size: 1.125rem; }
+}
+@media (max-width: 640px) {
+  h1, html[lang="zh-CN"] h1 { font-size: clamp(1.5rem, 7.5vw, 2rem); }
+  .cn-name, html[lang="zh-CN"] .latin-name { font-size: .94em; }
+}
   </style>
 </head>
 <body id="home">
